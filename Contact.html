@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Shivay Properties Ludhiana</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Shivay Properties in Ludhiana: verified residential plots, ready-to-move flats, kothis, and commercial spaces. Request a callback or book a free site visit." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://YOUR-SITE-NAME.netlify.app/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Shivay Properties | Real Estate in Ludhiana" />
+<meta property="og:description" content="Verified plots, flats, and commercial spaces in Ludhiana. Transparent deals & free site visits." />
+<meta property="og:url" content="https://YOUR-SITE-NAME.netlify.app/" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <a href="index.html" class="logo">Shivay <span>Properties</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <h1>Contact Shivay Properties</h1>
+    <p>Book a free site visit, ask about a listing, or request a quick callback in Ludhiana.</p>
+  </section>
+
+  <!-- Contact Info + Lead Form -->
+  <section class="contact-grid">
+    <div class="info-card">
+      <h2>Get in Touch</h2>
+      <p>Reach out for residential plots, ready-to-move flats, or commercial spaces across Ludhiana.</p>
+
+      <div class="info-item">
+        <strong>Office Location</strong>
+        <span>Subhash Nagar, Ludhiana, Punjab</span>
+      </div>
+
+      <div class="info-item">
+        <strong>Phone / WhatsApp</strong>
+        <a href="tel:+9198XXXXXXXX">+91 98XXX XXXXX</a>
+      </div>
+
+      <div class="info-item">
+        <strong>Working Hours</strong>
+        <span>Monday – Sunday: 9:30 AM – 7:30 PM</span>
+      </div>
+
+      <div class="map-box">
+        <iframe
+          title="Shivay Properties Ludhiana Map"
+          src="https://www.google.com/maps?q=Subhash+Nagar,+Ludhiana,+Punjab&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>Request a Callback</h2>
+      <p class="sub">Fill out the form and we will confirm via email and call you shortly.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" placeholder="Enter your mobile number" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email address" required />
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Inquiry</button>
+        <div id="statusMsg" class="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Shivay Properties</h4>
+        <p>Your trusted real estate consultancy in Ludhiana, Punjab for buying, selling, and investing in residential and commercial properties.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Subhash Nagar, Ludhiana, Punjab</p>
+        <a href="tel:+916280140356">+91 6280140356</a>
+        <a href="contact.html">Request a Callback</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Shivay Properties, Ludhiana. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/916280140356?text=Hi%20Shivay%20Properties%2C%20I%20would%20like%20to%20schedule%20a%20property%20visit%20in%20Ludhiana."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    WhatsApp Us
+  </a>
+
+  <!-- Make Webhook Form Script -->
+  <script>
+    // Apna Make Custom Webhook URL yahan paste karein:
+    const WEBHOOK_URL = "https://hook.eu1.make.com/xkex73hdw9y6ydegg3jbdcshfdeilvsd";
+
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+
+      const payload = {
+        "Full Name": document.getElementById("fullName").value.trim(),
+        "Mobile Number": document.getElementById("mobile").value.trim(),
+        "Email address": document.getElementById("email").value.trim()
+      };
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          statusMsg.textContent = "Thank you! Your inquiry has been received. Check your email!";
+          statusMsg.classList.add("success");
+          form.reset();
+        } else {
+          throw new Error("Webhook returned an error.");
+        }
+      } catch (err) {
+        statusMsg.textContent = "Something went wrong. Please try again.";
+        statusMsg.classList.add("error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Inquiry";
+      }
+    });
+  </script>
+
+</body>
+</html>
