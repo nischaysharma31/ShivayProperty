@@ -210,9 +210,11 @@
       statusMsg.className = "status";
 
       const payload = {
-        "Full Name": document.getElementById("fullName").value.trim(),
-        "Mobile Number": document.getElementById("mobile").value.trim(),
-        "Email address": document.getElementById("email").value.trim()
+          source: "form",
+          name: document.getElementById("fullName").value.trim(),
+          phone: document.getElementById("mobile").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          "Email address": document.getElementById("email").value.trim(
       };
 
       try {
