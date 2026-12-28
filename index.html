@@ -194,7 +194,7 @@
 
   <!-- Make Webhook Form Script -->
   <script>
-    // Apna Make Custom Webhook URL yahan paste karein:
+    // Apna Make Custom Chat Webhook URL yahan paste karein:
     const CHAT_WEBHOOK_URL = "https://hook.eu1.make.com/rzbrovyu7b7i4aawab15bbyhq2692bgu";
 
     const chatform = document.getElementById("leadForm");
@@ -216,7 +216,7 @@
       };
 
       try {
-        const response = await fetch(WEBHOOK_URL, {
+        const response = await fetch(CHAT_WEBHOOK_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
