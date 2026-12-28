@@ -200,9 +200,24 @@
     const chatform = document.getElementById("leadForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusMsg = document.getElementById("statusMsg");
+    const SUBMITTED_KEY = "shivay_lead_submitted_v1";
 
-    chatform.addEventListener("submit", async function (e) {
-      e.preventDefault();
+  function hideSubmitButton(msgText = "Aapki inquiry submit ho chuki hai.") {
+    if (submitBtn) {
+      submitBtn.style.display = "none";
+      submitBtn.disabled = true;
+    }
+    if (statusMsg) {
+      statusMsg.textContent = msgText;
+      statusMsg.className = "status success";
+    }
+  } 
+  if (localStorage.getItem(SUBMITTED_KEY) === "1") {
+    hideSubmitButton("Aapki inquiry pehle hi submit ho chuki hai.");
+  }
+
+  chatForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
@@ -227,9 +242,9 @@
         });
 
         if (response.ok) {
-          statusMsg.textContent = "Thank you! Your inquiry has been received. Check your email!";
-          statusMsg.classList.add("success");
-          chatform.reset();
+          localStorage.setItem(SUBMITTED_KEY, "1");
+          hideSubmitButton("Thank you! Your inquiry has been received. Check your email!");
+    }
         } else {
           throw new Error("Webhook returned an error.");
         }
